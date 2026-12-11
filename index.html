@@ -10,7 +10,7 @@
 
   <meta
     name="description"
-    content="The Ko Research Group at Michigan State University studies plant environmental adaptation through regulatory genomics, single-nucleus multiomics, experimental biology, and interpretable AI/ML. Led by Dae Kwan Ko, Ph.D.">
+    content="The Ko Research Group at Michigan State University investigates plant environmental adaptation through single-cell regulatory genomics, single-nucleus multiomics, functional genetics, and interpretable AI/ML. Led by Dae Kwan Ko, Ph.D.">
 
   <meta
     property="og:title"
@@ -18,13 +18,13 @@
 
   <meta
     property="og:description"
-    content="A Michigan State University research group investigating plant stress adaptation through causal and predictive regulatory genomics.">
+    content="A Michigan State University research group investigating plant stress adaptation through single-cell regulatory genomics and experimentally grounded predictive modeling.">
 
   <meta property="og:type" content="website">
 
   <meta
     property="og:image"
-    content="images/DaeKwanKo_headshot.jpeg">
+    content="https://daekwan-ko.github.io/images/sorghum_growth.jpg">
 
   <link
     rel="icon"
@@ -230,11 +230,7 @@
     }
 
     .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.7fr) minmax(220px, 0.8fr);
-      gap: 38px;
-      align-items: center;
-      padding: 4px 0 20px;
+      padding: 4px 0 0;
     }
 
     .hero h1 {
@@ -255,19 +251,83 @@
       margin: 0 0 14px;
     }
 
-    .hero-photo img {
-      width: 100%;
-      max-width: 275px;
-      margin-left: auto;
-      border-radius: 18px;
-      box-shadow: var(--shadow);
+    .research-gallery {
+      margin: 24px 0 26px;
     }
 
-    .hero-photo .photo-caption {
-      margin: 9px 0 0;
+    .research-gallery h2 {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-size: 1.35rem;
+      line-height: 1.3;
+    }
+
+    .research-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .research-gallery figure {
+      min-width: 0;
+      margin: 0;
+    }
+
+    .research-gallery img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background: #f7f8f7;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .research-gallery figcaption {
+      padding-top: 9px;
       color: var(--muted);
-      font-size: 0.88rem;
-      text-align: right;
+      font-size: 0.89rem;
+      line-height: 1.45;
+    }
+
+    .research-gallery figcaption strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--accent);
+      font-size: 0.98rem;
+    }
+
+    .team-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .team-member {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .team-photo {
+      flex: 0 0 180px;
+      width: 180px;
+    }
+
+    .team-photo img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 12px;
+    }
+
+    .team-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .team-details .social-links {
+      margin-top: 14px;
     }
 
     .social-links {
@@ -713,19 +773,6 @@
         grid-template-columns: 1fr;
       }
 
-      .hero {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-photo img {
-        max-width: 235px;
-        margin: 4px auto 0;
-      }
-
-      .hero-photo .photo-caption {
-        text-align: center;
-      }
-
       .publication {
         grid-template-columns: 1fr;
       }
@@ -764,6 +811,21 @@
 
       .hero h1 {
         font-size: 1.9rem;
+      }
+
+      .research-gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .team-member {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .team-photo {
+        flex: none;
+        width: 150px;
       }
 
       .trajectory {
@@ -921,8 +983,41 @@
           </p>
 
           <p>
-            We investigate how plant gene regulatory networks translate environmental change into molecular and physiological responses. Our research combines regulatory genomics, single-nucleus multiomics, functional genetics, and interpretable AI/ML to develop experimentally supported models of plant stress adaptation.
+            We investigate how cell-type-specific gene regulatory networks govern plant responses and adaptation to environmental change. Our research integrates single-cell and single-nucleus genomics, transcription factor–DNA binding maps, functional genomics, and interpretable AI/ML to develop experimentally grounded predictive models of plant stress adaptation.
           </p>
+
+          <section class="research-gallery" aria-labelledby="research-gallery-title">
+            <h2 id="research-gallery-title">Single-cell regulatory genomics</h2>
+            <div class="research-gallery-grid">
+              <figure>
+                <img src="images/sorghum_growth.jpg"
+                  alt="Sorghum seedlings growing in individual pots in a controlled-environment growth chamber"
+                  loading="eager">
+                <figcaption>
+                  <strong>Whole plants</strong>
+                  Sorghum as a model for plant environmental adaptation.
+                </figcaption>
+              </figure>
+              <figure>
+                <img src="images/protoplasts.jpeg"
+                  alt="Microscopy image of isolated Arabidopsis protoplasts"
+                  loading="eager">
+                <figcaption>
+                  <strong>Single cells</strong>
+                  Isolated Arabidopsis protoplasts for single-cell studies.
+                </figcaption>
+              </figure>
+              <figure>
+                <img src="images/single_cell_umap.jpeg"
+                  alt="UMAP embedding of single-cell or single-nucleus genomic profiles colored by computational cluster"
+                  loading="eager">
+                <figcaption>
+                  <strong>Cell-resolved genomics</strong>
+                  Computational clustering of single-cell genomic profiles.
+                </figcaption>
+              </figure>
+            </div>
+          </section>
 
           <p>
             The group is led by <strong>Dae Kwan Ko, Ph.D.</strong>, Assistant Professor (Fixed Term) in the
@@ -935,59 +1030,6 @@
           <p>
             Our work spans Arabidopsis, maize, Brachypodium, and sorghum, with current emphasis on plant stress responses. The group builds on DOE Joint Genome Institute user projects and MSU Project GREEEN research led by Dae Kwan Ko, who also leads a GLBRC Year 20 Emerging Opportunity Project on cell-type-specific regulatory responses to abiotic stress in sorghum roots.
           </p>
-
-          <div
-            class="social-links"
-            aria-label="Professional profile links">
-
-            <a href="mailto:dkko@msu.edu">
-              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-              <span>Email</span>
-            </a>
-
-            <a href="data/CV_DaeKwanKo.pdf">
-              <i class="ai ai-cv" aria-hidden="true"></i>
-              <span>CV</span>
-            </a>
-
-            <a href="https://github.com/DaeKwan-Ko/">
-              <i class="fa-brands fa-github" aria-hidden="true"></i>
-              <span>GitHub</span>
-            </a>
-
-            <a href="https://www.linkedin.com/in/daekwanko/">
-              <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
-              <span>LinkedIn</span>
-            </a>
-
-            <a href="https://twitter.com/DaeKwan_Ko">
-              <i class="fa-brands fa-twitter" aria-hidden="true"></i>
-              <span>X</span>
-            </a>
-
-            <a
-              href="data/DaeKwanKo_bio.txt"
-              aria-label="Open Dae Kwan Ko's short biography">
-              <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
-              <span>Short Bio</span>
-            </a>
-
-            <a
-              href="https://scholar.google.com/citations?hl=en&user=MXSf08oAAAAJ&view_op=list_works&sortby=pubdate">
-              <i class="ai ai-google-scholar" aria-hidden="true"></i>
-              <span>Google Scholar</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="hero-photo">
-          <a href="images/DaeKwanKo_headshot.jpeg">
-            <img
-              src="images/DaeKwanKo_headshot.jpeg"
-              alt="Portrait of Dae Kwan Ko"
-              loading="eager">
-          </a>
-          <p class="photo-caption">Dae Kwan Ko, Ph.D. · Group Lead</p>
         </div>
       </div>
 
@@ -1594,24 +1636,77 @@
         The Ko Research Group brings together experimental and computational approaches to plant regulatory genomics and stress biology at Michigan State University.
       </p>
 
-      <div class="foundation-grid">
-        <article class="foundation-card">
-          <h3>Dae Kwan Ko, Ph.D.</h3>
-          <p><strong>Group Lead · Assistant Professor (Fixed Term)</strong><br>
-            MSU–DOE Plant Research Laboratory and Department of Plant Biology, Michigan State University<br>
-            GLBRC Co-Investigator, Bioenergy Crop Design Team</p>
-          <p style="margin-top: 10px;">
-            Research interests include plant regulatory genomics, stress-response networks, single-nucleus multiomics, and interpretable computational models of gene regulation.
-          </p>
+      <div class="team-list">
+        <article class="foundation-card team-member">
+          <a class="team-photo" href="images/DaeKwanKo_headshot.jpeg">
+            <img
+              src="images/DaeKwanKo_headshot.jpeg"
+              alt="Portrait of Dae Kwan Ko"
+              loading="lazy">
+          </a>
+          <div class="team-details">
+            <h3>Dae Kwan Ko, Ph.D.</h3>
+            <p><strong>Group Lead · Assistant Professor (Fixed Term)</strong><br>
+              MSU–DOE Plant Research Laboratory and Department of Plant Biology, Michigan State University<br>
+              GLBRC Co-Investigator, Bioenergy Crop Design Team</p>
+            <p style="margin-top: 10px;">
+              Research interests include plant regulatory genomics, stress-response networks, single-nucleus multiomics, and interpretable computational models of gene regulation.
+            </p>
+            <div
+              class="social-links"
+              aria-label="Professional profile links">
+
+              <a href="mailto:dkko@msu.edu">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                <span>Email</span>
+              </a>
+
+              <a href="data/CV_DaeKwanKo.pdf">
+                <i class="ai ai-cv" aria-hidden="true"></i>
+                <span>CV</span>
+              </a>
+
+              <a href="https://github.com/DaeKwan-Ko/">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                <span>GitHub</span>
+              </a>
+
+              <a href="https://www.linkedin.com/in/daekwanko/">
+                <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                <span>LinkedIn</span>
+              </a>
+
+              <a href="https://twitter.com/DaeKwan_Ko">
+                <i class="fa-brands fa-twitter" aria-hidden="true"></i>
+                <span>X</span>
+              </a>
+
+              <a
+                href="data/DaeKwanKo_bio.txt"
+                aria-label="Open Dae Kwan Ko's short biography">
+                <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+                <span>Short Bio</span>
+              </a>
+
+              <a
+                href="https://scholar.google.com/citations?hl=en&user=MXSf08oAAAAJ&view_op=list_works&sortby=pubdate">
+                <i class="ai ai-google-scholar" aria-hidden="true"></i>
+                <span>Google Scholar</span>
+              </a>
+            </div>
+          </div>
         </article>
 
-        <article class="foundation-card">
-          <h3>Marie Brockhoff</h3>
-          <p><strong>Research Technician</strong><br>
-            MSU–DOE Plant Research Laboratory, Michigan State University</p>
-          <p style="margin-top: 10px;">
-            Marie contributes to nuclei isolation, single-nucleus multiomics, and experimental studies of plant stress responses, with a current focus on sorghum roots. Her research activities are supported by the Great Lakes Bioenergy Research Center (GLBRC).
-          </p>
+        <article class="foundation-card team-member">
+          <!-- Add Marie's team-photo element here when her headshot is available. -->
+          <div class="team-details">
+            <h3>Marie Brockhoff</h3>
+            <p><strong>Research Technician</strong><br>
+              MSU–DOE Plant Research Laboratory, Michigan State University</p>
+            <p style="margin-top: 10px;">
+              Marie contributes to nuclei isolation, single-nucleus multiomics, and experimental studies of plant stress responses, with a current focus on sorghum roots. Her research activities are supported by the Great Lakes Bioenergy Research Center (GLBRC).
+            </p>
+          </div>
         </article>
       </div>
     </section>
