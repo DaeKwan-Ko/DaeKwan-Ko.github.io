@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8">
 
-  <title>Dae Kwan Ko | Causal and Predictive Plant Regulatory Genomics</title>
+  <title>Ko Research Group | Causal and Predictive Plant Regulatory Genomics</title>
 
   <meta name="author" content="Dae Kwan Ko">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <meta
     name="description"
-    content="Dae Kwan Ko is a plant systems biologist at Michigan State University developing causal and predictive regulatory-genomics approaches that integrate interpretable AI/ML, single-cell multi-omics, TF–DNA binding maps, and experimental validation to understand plant environmental adaptation.">
+    content="The Ko Research Group at Michigan State University investigates plant environmental adaptation through single-cell regulatory genomics, single-nucleus multiomics, functional genetics, and interpretable AI/ML. Led by Dae Kwan Ko, Ph.D.">
 
   <meta
     property="og:title"
-    content="Dae Kwan Ko | Causal and Predictive Plant Regulatory Genomics">
+    content="Ko Research Group | Causal and Predictive Plant Regulatory Genomics">
 
   <meta
     property="og:description"
-    content="Plant systems biologist developing causal and predictive regulatory-genomics approaches for plant environmental adaptation.">
+    content="A Michigan State University research group investigating plant stress adaptation through single-cell regulatory genomics and experimentally grounded predictive modeling.">
 
   <meta property="og:type" content="website">
 
   <meta
     property="og:image"
-    content="images/DaeKwanKo_headshot.jpeg">
+    content="https://daekwan-ko.github.io/images/sorghum_growth.jpg">
 
   <link
     rel="icon"
@@ -166,6 +166,10 @@
       color: var(--accent);
     }
 
+    .tab-nav-hint {
+      display: none;
+    }
+
     .tab-nav-wrap {
       overflow-x: auto;
       scrollbar-width: thin;
@@ -226,11 +230,7 @@
     }
 
     .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.7fr) minmax(220px, 0.8fr);
-      gap: 38px;
-      align-items: center;
-      padding: 4px 0 20px;
+      padding: 4px 0 0;
     }
 
     .hero h1 {
@@ -251,12 +251,83 @@
       margin: 0 0 14px;
     }
 
-    .hero-photo img {
+    .research-gallery {
+      margin: 24px 0 26px;
+    }
+
+    .research-gallery h2 {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-size: 1.35rem;
+      line-height: 1.3;
+    }
+
+    .research-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .research-gallery figure {
+      min-width: 0;
+      margin: 0;
+    }
+
+    .research-gallery img {
       width: 100%;
-      max-width: 275px;
-      margin-left: auto;
-      border-radius: 18px;
-      box-shadow: var(--shadow);
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background: #f7f8f7;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .research-gallery figcaption {
+      padding-top: 9px;
+      color: var(--muted);
+      font-size: 0.89rem;
+      line-height: 1.45;
+    }
+
+    .research-gallery figcaption strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--accent);
+      font-size: 0.98rem;
+    }
+
+    .team-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .team-member {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .team-photo {
+      flex: 0 0 180px;
+      width: 180px;
+    }
+
+    .team-photo img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 12px;
+    }
+
+    .team-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .team-details .social-links {
+      margin-top: 14px;
     }
 
     .social-links {
@@ -462,6 +533,15 @@
 
     .card-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* Keep the detailed EOP description readable without stretching shorter cards. */
+    .projects-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .projects-grid > .card:last-child {
+      grid-column: 1 / -1;
     }
 
     .foundation-card,
@@ -693,15 +773,6 @@
         grid-template-columns: 1fr;
       }
 
-      .hero {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-photo img {
-        max-width: 235px;
-        margin: 4px auto 0;
-      }
-
       .publication {
         grid-template-columns: 1fr;
       }
@@ -720,6 +791,14 @@
     }
 
     @media (max-width: 650px) {
+      .tab-nav-hint {
+        display: block;
+        padding-bottom: 2px;
+        color: var(--muted);
+        font-size: 0.72rem;
+        text-align: right;
+      }
+
       .header-top {
         align-items: flex-start;
         flex-direction: column;
@@ -734,18 +813,69 @@
         font-size: 1.9rem;
       }
 
+      .research-gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .team-member {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .team-photo {
+        flex: none;
+        width: 150px;
+      }
+
       .trajectory {
         grid-template-columns: 1fr;
       }
     }
+    /* News archive: newest announcements first. */
+    .news-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .news-item {
+      display: grid;
+      grid-template-columns: 145px minmax(0, 1fr);
+      gap: 20px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .news-date {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .news-item h3 {
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-size: 1.12rem;
+      line-height: 1.35;
+    }
+
+    .news-item p {
+      margin: 0;
+    }
+
+    @media (max-width: 650px) {
+      .news-item {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+    }
+
   </style>
 
-  <!-- Google Analytics -->
-  <script
-    async
-    src="https://www.googletagmanager.com/gtag/js?id=G-T5HBEESCVD">
-  </script>
-
+  <!-- Google Analytics: exclude local and preview copies from measurement. -->
   <script>
     window.dataLayer = window.dataLayer || [];
 
@@ -753,8 +883,20 @@
       dataLayer.push(arguments);
     }
 
-    gtag("js", new Date());
-    gtag("config", "G-T5HBEESCVD");
+    const analyticsEnabled =
+      window.location.protocol === "https:" &&
+      window.location.hostname === "daekwan-ko.github.io";
+
+    if (analyticsEnabled) {
+      const analyticsScript = document.createElement("script");
+      analyticsScript.async = true;
+      analyticsScript.src =
+        "https://www.googletagmanager.com/gtag/js?id=G-T5HBEESCVD";
+      document.head.appendChild(analyticsScript);
+
+      gtag("js", new Date());
+      gtag("config", "G-T5HBEESCVD");
+    }
   </script>
 </head>
 
@@ -763,7 +905,7 @@
     <div class="site-header-inner">
       <div class="header-top">
         <div class="site-title">
-          Dae Kwan Ko
+          Ko Research Group
         </div>
 
         <div class="header-links" aria-label="External profile links">
@@ -785,6 +927,7 @@
         </div>
       </div>
 
+      <div class="tab-nav-hint" aria-hidden="true">Swipe to browse sections ↔</div>
       <div class="tab-nav-wrap">
         <nav
           class="tab-nav"
@@ -799,7 +942,7 @@
             aria-selected="true"
             aria-controls="panel-about"
             data-tab="about">
-            About
+            Home
           </button>
 
           <button
@@ -826,6 +969,17 @@
 
           <button
             class="tab-button"
+            id="tab-team"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-team"
+            data-tab="team">
+            Research Team
+          </button>
+
+          <button
+            class="tab-button"
             id="tab-projects"
             type="button"
             role="tab"
@@ -833,6 +987,17 @@
             aria-controls="panel-projects"
             data-tab="projects">
             Support &amp; Projects
+          </button>
+
+          <button
+            class="tab-button"
+            id="tab-news"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-news"
+            data-tab="news">
+            News
           </button>
 
           <button
@@ -861,133 +1026,65 @@
 
       <div class="hero">
         <div class="hero-text">
-          <div class="eyebrow">Plant systems biology &amp; regulatory genomics</div>
+          <div class="eyebrow">Michigan State University · MSU–DOE Plant Research Laboratory</div>
 
-          <h1>Dae Kwan Ko, Ph.D.</h1>
+          <h1>Ko Research Group</h1>
 
           <p class="tagline">
-            Causal and predictive regulatory genomics · Interpretable AI/ML · Single-cell multi-omics · Plant environmental adaptation
+            Causal and Predictive Plant Regulatory Genomics
           </p>
 
           <p>
-            I am an Assistant Professor—Fixed Term in the
-            <a href="https://prl.natsci.msu.edu">
-              MSU-DOE Plant Research Laboratory
-            </a>
-            and
-            <a href="https://plantbiology.natsci.msu.edu">
-              Department of Plant Biology
-            </a>
-            at Michigan State University, and an affiliate of the
-            <a href="https://www.glbrc.org">
-              Great Lakes Bioenergy Research Center
-            </a>.
+            We investigate how cell-type-specific gene regulatory networks govern plant responses and adaptation to environmental change. Our research integrates single-cell and single-nucleus genomics, transcription factor–DNA binding maps, functional genomics, and interpretable AI/ML to develop experimentally grounded predictive models of plant stress adaptation.
           </p>
 
-          <p>
-            My research seeks to understand how gene regulatory networks translate environmental change into adaptive molecular states and plant performance. I combine regulatory genomics, single-cell and multi-omics technologies, functional genetics, and interpretable AI/ML to move from descriptive regulatory maps toward experimentally supported and predictive biological models.
-          </p>
-
-          <p>
-            My work spans Arabidopsis, maize, Brachypodium, and sorghum, with current emphasis on environmental stress responses in sorghum. At MSU, I lead independent DOE Joint Genome Institute user projects and an MSU Project GREEEN project while contributing to collaborative GLBRC research.
-          </p>
-
-          <div
-            class="social-links"
-            aria-label="Professional profile links">
-
-            <a href="mailto:dkko@msu.edu">
-              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-              <span>Email</span>
-            </a>
-
-            <a href="data/CV_DaeKwanKo.pdf">
-              <i class="ai ai-cv" aria-hidden="true"></i>
-              <span>CV</span>
-            </a>
-
-            <a href="https://github.com/DaeKwan-Ko/">
-              <i class="fa-brands fa-github" aria-hidden="true"></i>
-              <span>GitHub</span>
-            </a>
-
-            <a href="https://www.linkedin.com/in/daekwanko/">
-              <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
-              <span>LinkedIn</span>
-            </a>
-
-            <a href="https://twitter.com/DaeKwan_Ko">
-              <i class="fa-brands fa-twitter" aria-hidden="true"></i>
-              <span>X</span>
-            </a>
-
-            <a
-              href="data/DaeKwanKo_bio.txt"
-              aria-label="Open Dae Kwan Ko's short biography">
-              <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
-              <span>Short Bio</span>
-            </a>
-
-            <a
-              href="https://scholar.google.com/citations?hl=en&user=MXSf08oAAAAJ&view_op=list_works&sortby=pubdate">
-              <i class="ai ai-google-scholar" aria-hidden="true"></i>
-              <span>Google Scholar</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="hero-photo">
-          <a href="images/DaeKwanKo_headshot.jpeg">
-            <img
-              src="images/DaeKwanKo_headshot.jpeg"
-              alt="Portrait of Dae Kwan Ko"
-              loading="eager">
-          </a>
-        </div>
-      </div>
-
-      <div class="section-block">
-        <div class="recognition-box">
-          <figure class="recognition-image">
-            <img
-              src="images/YaopingZhangAward_2026.jpeg"
-              alt="Dae Kwan Ko giving remarks after receiving the 2026 Yaoping Zhang Bioenergy Research Award"
-              loading="lazy">
-
-            <figcaption>
-              Photo credit: Federica Brandizzi
-            </figcaption>
-          </figure>
-
-          <div class="recognition-content">
-            <div class="eyebrow">Recent recognition</div>
-
-            <h3>
-              2026 Yaoping Zhang Bioenergy Research Award
-            </h3>
-
-            <p>
-              Great Lakes Bioenergy Research Center
-            </p>
-
-            <p>
-              Recognized for contributions to systems-level gene discovery, regulatory genomics, and research advancing the understanding of plant resilience in bioenergy crops.
-            </p>
-
-            <div class="recognition-links">
-              <a
-                href="https://www.glbrc.org/yaoping-zhang-bioenergy-research-award">
-                Award page
-              </a>
-
-              <a
-                href="https://www.glbrc.org/news/system-approach-innovations-improve-understanding-plant-resilience">
-                Researcher profile
-              </a>
+          <section class="research-gallery" aria-labelledby="research-gallery-title">
+            <h2 id="research-gallery-title">Single-cell regulatory genomics</h2>
+            <div class="research-gallery-grid">
+              <figure>
+                <img src="images/sorghum_growth.jpg"
+                  alt="Sorghum seedlings growing in individual pots in a controlled-environment growth chamber"
+                  loading="eager">
+                <figcaption>
+                  <strong>Whole plants</strong>
+                  Sorghum as a model for plant environmental adaptation.
+                </figcaption>
+              </figure>
+              <figure>
+                <img src="images/protoplasts.jpeg"
+                  alt="Microscopy image of isolated plant protoplasts"
+                  loading="eager">
+                <figcaption>
+                  <strong>Single cells</strong>
+                  Isolated plant protoplasts for single-cell studies.
+                </figcaption>
+              </figure>
+              <figure>
+                <img src="images/single_cell_umap.jpeg"
+                  alt="UMAP embedding of single-cell or single-nucleus genomic profiles colored by computational cluster"
+                  loading="eager">
+                <figcaption>
+                  <strong>Cell-resolved genomics</strong>
+                  Computational clustering of single-cell genomic profiles.
+                </figcaption>
+              </figure>
             </div>
-          </div>
+          </section>
+
+          <p>
+            The group is led by <strong>Dae Kwan Ko, Ph.D.</strong>, Assistant Professor (Fixed Term) in the
+            <a href="https://prl.natsci.msu.edu">MSU–DOE Plant Research Laboratory</a>
+            and <a href="https://plantbiology.natsci.msu.edu">Department of Plant Biology</a>
+            at Michigan State University. He is a Co-Investigator in the
+            <a href="https://www.glbrc.org">Great Lakes Bioenergy Research Center</a>.
+          </p>
+
+          <p>
+            Our work spans Arabidopsis, maize, Brachypodium, and sorghum, with current emphasis on plant stress responses. The group builds on DOE Joint Genome Institute user projects and MSU Project GREEEN research led by Dae Kwan Ko, who also leads a GLBRC Year 20 Emerging Opportunity Project on cell-type-specific regulatory responses to abiotic stress in sorghum roots.
+          </p>
         </div>
       </div>
+
     </section>
 
     <!-- RESEARCH -->
@@ -1006,7 +1103,7 @@
       </h2>
 
       <p class="section-intro lead">
-        Modern genomics can reveal where transcription factors bind, which chromatin regions are accessible, and which genes respond to environmental change. My research asks the next question: which regulatory relationships are functionally important, and can experimentally supported regulatory rules predict plant responses beyond the conditions in which they were discovered?
+        Modern genomics can reveal where transcription factors bind, which chromatin regions are accessible, and which genes respond to environmental change. Our research asks the next question: which regulatory relationships are functionally important, and can experimentally supported regulatory rules predict plant responses beyond the conditions in which they were discovered?
       </p>
 
       <div class="research-question">
@@ -1066,7 +1163,29 @@
 
         <div class="modeling-principles">
           <strong>Approach:</strong>
-          I use interpretable and data-efficient modeling as a tool for biological discovery. Computational predictions guide focused experiments, and experimental outcomes refine subsequent models.
+          We use interpretable and data-efficient modeling as a tool for biological discovery. Computational predictions guide focused experiments, and experimental outcomes refine subsequent models.
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3>Research Directions</h3>
+
+        <div class="foundation-grid">
+          <div class="foundation-card">
+            <h3>Plant regulatory genomics and stress-response networks</h3>
+
+            <p>
+              We integrate sorghum stress transcriptomics, transcription factor DNA-binding maps, and root single-nucleus multiomics with interpretable computational models to identify cell-type-specific regulatory networks and prioritize regulatory relationships for experimental testing.
+            </p>
+          </div>
+
+          <div class="foundation-card">
+            <h3>Plant ER stress signaling and physiological adaptation</h3>
+
+            <p>
+              We investigate how IRE1 and bZIP signaling pathways shape responses to endoplasmic reticulum stress in Arabidopsis, including root development, adaptation, and recovery. Single-nucleus multiomics is an emerging approach for resolving these responses across cell types.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -1076,7 +1195,7 @@
         </h3>
 
         <p class="section-intro">
-          The program builds on datasets, methods, and biological systems that I have already established.
+          The program builds on datasets, methods, and biological systems established through Dae Kwan Ko’s research and collaborations.
         </p>
 
         <div class="foundation-grid">
@@ -1173,7 +1292,7 @@
       <div class="callout">
         <p>
           <strong>Long-term direction:</strong>
-          My goal is to identify transferable regulatory principles that explain how plants adapt to changing environments and to use those principles to guide mechanistic discovery and crop resilience research across plant systems.
+          Our goal is to identify transferable regulatory principles that explain how plants adapt to changing environments and to use those principles to guide mechanistic discovery and crop resilience research across plant systems.
         </p>
       </div>
     </section>
@@ -1194,7 +1313,7 @@
       </h2>
 
       <p class="section-intro">
-        Representative publications spanning AI-enabled regulator prediction, network modeling, multi-omics, functional genomics, and plant stress biology. For the full publication record, see
+        Selected publications by Dae Kwan Ko and collaborators spanning AI-enabled regulator prediction, network modeling, multi-omics, functional genomics, and plant stress biology. For the full publication record, see
         <a
           href="https://scholar.google.com/citations?hl=en&user=MXSf08oAAAAJ&view_op=list_works&sortby=pubdate">
           Google Scholar
@@ -1202,7 +1321,7 @@
       </p>
 
       <div class="publication-list">
-        <article class="publication">
+        <article class="publication" data-publication-id="2026_ai_transcriptional_regulators">
           <div class="publication-media">
             <div class="publication-pdf-preview">
               <object
@@ -1252,7 +1371,7 @@
           </div>
         </article>
 
-        <article class="publication">
+        <article class="publication" data-publication-id="2026_sorghum_stress_transcriptomics">
           <div class="publication-media">
             <a href="images/Ko_TPJ2026.png">
               <img
@@ -1298,7 +1417,7 @@
           </div>
         </article>
 
-        <article class="publication">
+        <article class="publication" data-publication-id="2025_needle">
           <div class="publication-media">
             <a href="images/Ko_CRM_rev4_GA_v2.png">
               <img
@@ -1344,7 +1463,7 @@
           </div>
         </article>
 
-        <article class="publication">
+        <article class="publication" data-publication-id="2024_er_stress_review">
           <div class="publication-media">
             <a href="images/Ko and Brandizzi_NRG 2024.png">
               <img
@@ -1373,7 +1492,7 @@
           </div>
         </article>
 
-        <article class="publication">
+        <article class="publication" data-publication-id="2023_ire1_proteasome">
           <div class="publication-media">
             <a href="images/Ko et al_NatPlants2023.png">
               <img
@@ -1428,7 +1547,7 @@
           </div>
         </article>
 
-        <article class="publication">
+        <article class="publication" data-publication-id="2022_er_transcriptional_competition">
           <div class="publication-media">
             <a href="images/Ko and Brandizzi_Nature Plants 2022_1.png">
               <img
@@ -1468,7 +1587,7 @@
           </div>
         </article>
 
-        <article class="publication">
+        <article class="publication" data-publication-id="2016_maize_biomass_heterosis">
           <div class="publication-media">
             <video
               autoplay
@@ -1503,8 +1622,105 @@
             </div>
 
             <div class="publication-note">
-              I led this collaborative study linking circadian-mediated transcriptional dynamics with carbon fixation and biomass heterosis in maize hybrids. The accompanying time-lapse was recorded during my Ph.D. research.
+              Dae Kwan Ko led this collaborative study linking circadian-mediated transcriptional dynamics with carbon fixation and biomass heterosis in maize hybrids. The accompanying time-lapse was recorded during his Ph.D. research.
             </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- RESEARCH TEAM -->
+    <section
+      class="tab-panel"
+      id="panel-team"
+      role="tabpanel"
+      aria-labelledby="tab-team"
+      data-panel="team"
+      hidden>
+
+      <div class="eyebrow">People and research</div>
+
+      <h2>Research Team</h2>
+
+      <p class="section-intro">
+        The Ko Research Group brings together experimental and computational approaches to plant regulatory genomics and stress biology at Michigan State University.
+      </p>
+
+      <div class="team-list">
+        <article class="foundation-card team-member">
+          <a class="team-photo" href="images/DaeKwanKo_headshot.jpeg">
+            <img
+              src="images/DaeKwanKo_headshot.jpeg"
+              alt="Portrait of Dae Kwan Ko"
+              loading="lazy">
+          </a>
+          <div class="team-details">
+            <h3>Dae Kwan Ko, Ph.D.</h3>
+            <p><strong>Group Lead · Assistant Professor (Fixed Term)</strong><br>
+              MSU–DOE Plant Research Laboratory and Department of Plant Biology, Michigan State University<br>
+              GLBRC Co-Investigator, Bioenergy Crop Design Team</p>
+            <p style="margin-top: 10px;">
+              Research interests include plant regulatory genomics, stress-response networks, single-nucleus multiomics, and interpretable computational models of gene regulation.
+            </p>
+            <div
+              class="social-links"
+              aria-label="Professional profile links">
+
+              <a href="mailto:dkko@msu.edu">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                <span>Email</span>
+              </a>
+
+              <a href="data/CV_DaeKwanKo.pdf">
+                <i class="ai ai-cv" aria-hidden="true"></i>
+                <span>CV</span>
+              </a>
+
+              <a href="https://github.com/DaeKwan-Ko/">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                <span>GitHub</span>
+              </a>
+
+              <a href="https://www.linkedin.com/in/daekwanko/">
+                <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                <span>LinkedIn</span>
+              </a>
+
+              <a href="https://twitter.com/DaeKwan_Ko">
+                <i class="fa-brands fa-twitter" aria-hidden="true"></i>
+                <span>X</span>
+              </a>
+
+              <a
+                href="data/DaeKwanKo_bio.txt"
+                aria-label="Open Dae Kwan Ko's short biography">
+                <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+                <span>Short Bio</span>
+              </a>
+
+              <a
+                href="https://scholar.google.com/citations?hl=en&user=MXSf08oAAAAJ&view_op=list_works&sortby=pubdate">
+                <i class="ai ai-google-scholar" aria-hidden="true"></i>
+                <span>Google Scholar</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="foundation-card team-member">
+          <a class="team-photo" href="images/Marie_headshot.jpg">
+            <img
+              src="images/Marie_headshot.jpg"
+              alt="Portrait of Marie Brockhoff"
+              loading="lazy">
+          </a>
+          <div class="team-details">
+            <h3>Marie Brockhoff</h3>
+            <p><strong>Research Technician</strong><br>
+              MSU–DOE Plant Research Laboratory, Michigan State University</p>
+            <p style="margin-top: 10px;">
+              Marie contributes to nuclei isolation, single-nucleus multiomics, and experimental studies of plant stress responses, with a current focus on sorghum roots. Her research activities are supported by the Great Lakes Bioenergy Research Center (GLBRC).
+            </p>
           </div>
         </article>
       </div>
@@ -1526,17 +1742,17 @@
       </h2>
 
       <p class="section-intro">
-        My current research is supported through competitive DOE user-facility awards, an independent MSU award, and collaborative GLBRC research. Together, these projects have generated the experimental and computational resources that underpin my regulatory-genomics program.
+        The group’s research builds on DOE user-facility awards and MSU Project GREEEN research led by Dae Kwan Ko, as well as GLBRC-supported collaborations. The GLBRC Year 20 Emerging Opportunity Project (December 2026–November 2027), led by Dae Kwan Ko, builds on this foundation to investigate cell-type-specific regulatory responses to abiotic stress.
       </p>
 
-      <div class="card-grid">
+      <div class="card-grid projects-grid">
         <div class="card">
           <h3>
             DOE-JGI User Projects
           </h3>
 
           <p>
-            Principal Investigator on three competitive projects awarded in 2021, 2023, and 2025, supporting sorghum stress transcriptomics, genome-scale TF–DNA binding maps, and follow-up studies of dynamic environmental responses.
+            Dae Kwan Ko is Principal Investigator on three competitive projects awarded in 2021, 2023, and 2025, supporting sorghum stress transcriptomics, genome-scale TF–DNA binding maps, and follow-up studies of dynamic environmental responses.
           </p>
         </div>
 
@@ -1546,17 +1762,29 @@
           </h3>
 
           <p>
-            Principal Investigator on an MSU Project GREEEN award examining how abiotic stress alters regulatory DNA activity in sorghum at single-cell resolution.
+            Dae Kwan Ko is Principal Investigator on an MSU Project GREEEN award examining how abiotic stress alters regulatory DNA activity in sorghum at single-cell resolution.
           </p>
         </div>
 
         <div class="card">
           <h3>
-            GLBRC Research
+            GLBRC Year 20 Emerging Opportunity Project (2026–2027)
           </h3>
 
           <p>
-            Research supported through the Great Lakes Bioenergy Research Center within the Brandizzi Lab, contributing regulatory-genomics and systems-biology approaches to bioenergy crop resilience.
+            <em>Mapping and predicting cell-type-specific regulatory responses to abiotic stress in sorghum roots</em>
+          </p>
+
+          <p style="margin-top: 10px;">
+            <strong>Role:</strong> Dae Kwan Ko — EOP Project Lead and GLBRC Co-Investigator, Bioenergy Crop Design Team.
+          </p>
+
+          <p style="margin-top: 10px;">
+            <strong>Project period:</strong> December 1, 2026 – November 30, 2027.
+          </p>
+
+          <p style="margin-top: 10px;">
+            This project integrates single-nucleus Multiome profiling of sorghum roots under multiple abiotic stresses with transcription factor DNA-binding maps and stress-responsive transcriptomic datasets to investigate cell-type-specific gene regulatory networks and predict stress-responsive regulatory relationships. Funding remains contingent on DOE Year 20 support.
           </p>
         </div>
       </div>
@@ -1594,6 +1822,115 @@
       </div>
     </section>
 
+    <!-- NEWS -->
+    <section
+      class="tab-panel"
+      id="panel-news"
+      role="tabpanel"
+      aria-labelledby="tab-news"
+      data-panel="news"
+      hidden>
+
+      <div class="eyebrow">Research updates</div>
+      <h2>News &amp; Highlights</h2>
+      <p class="section-intro">
+        Selected research milestones, scientific presentations, and team updates from the Ko Research Group.
+      </p>
+
+      <div class="news-list">
+        <article class="news-item">
+          <div class="news-date">
+            <time datetime="2027-01-08">January 8</time>–<time datetime="2027-01-12">12, 2027</time><br>
+            Upcoming
+          </div>
+          <div>
+            <h3>Three invited talks at PAG 34</h3>
+            <p>
+              Dae Kwan Ko will present three invited workshop talks at the 34th Plant and Animal Genome Conference (PAG 34) in San Diego, California.
+            </p>
+            <ul class="compact-list">
+              <li><strong>Bioenergy Grass Biology:</strong> Linking Transcription Factor Binding to Cell-Type-Specific Gene Regulation In Sorghum Roots</li>
+              <li><strong>Plant Cistromics:</strong> From TF Binding Specificity to Cell-Type-Specific Regulation: Integrating DAP-Seq and snMultiome In Sorghum</li>
+              <li><strong>Brachypodium:</strong> From Perturbation to Prediction: Modeling CSLF6 Transcriptomic Responses In Brachypodium and Sorghum</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="news-item">
+          <time class="news-date" datetime="2026-12-01">December 1, 2026</time>
+          <div>
+            <h3>Launch of GLBRC Emerging Opportunity Project</h3>
+            <p>
+              Dae Kwan Ko begins his role as a GLBRC Co-Investigator in the Bioenergy Crop Design Team and leads a new project investigating cell-type-specific regulatory responses to abiotic stress in sorghum roots.
+            </p>
+          </div>
+        </article>
+
+        <article class="news-item">
+          <time class="news-date" datetime="2026-12-01">December 1, 2026</time>
+          <div>
+            <h3>Marie Brockhoff joins the Ko Research Group</h3>
+            <p>
+              Marie joins the research team as a Research Technician, contributing to plant stress biology and single-nucleus multiomics.
+            </p>
+          </div>
+        </article>
+
+        <article class="news-item">
+          <time class="news-date" datetime="2026-11-12">November 12, 2026</time>
+          <div>
+            <h3>Oral presentation at the WALII Virtual Symposium</h3>
+            <p>
+              Dae Kwan Ko presents his research at the WALII Virtual Symposium.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <div class="section-block">
+        <div class="recognition-box">
+          <figure class="recognition-image">
+            <img
+              src="images/YaopingZhangAward_2026.jpeg"
+              alt="Dae Kwan Ko giving remarks after receiving the 2026 Yaoping Zhang Bioenergy Research Award"
+              loading="lazy">
+
+            <figcaption>
+              Photo credit: Federica Brandizzi
+            </figcaption>
+          </figure>
+
+          <div class="recognition-content">
+            <div class="eyebrow">Group lead recognition</div>
+
+            <h3>
+              2026 Yaoping Zhang Bioenergy Research Award
+            </h3>
+
+            <p>
+              Great Lakes Bioenergy Research Center
+            </p>
+
+            <p>
+              Awarded to Dae Kwan Ko for contributions to systems-level gene discovery, regulatory genomics, and research advancing the understanding of plant resilience in bioenergy crops.
+            </p>
+
+            <div class="recognition-links">
+              <a
+                href="https://www.glbrc.org/yaoping-zhang-bioenergy-research-award">
+                Award page
+              </a>
+
+              <a
+                href="https://www.glbrc.org/news/system-approach-innovations-improve-understanding-plant-resilience">
+                Researcher profile
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- TEACHING -->
     <section
       class="tab-panel"
@@ -1610,7 +1947,7 @@
       </h2>
 
       <p class="section-intro lead">
-        I teach students to connect biological mechanisms with quantitative evidence. My teaching emphasizes conceptual integration, experimental design, reproducible data analysis, responsible interpretation of computational models, and clear scientific communication.
+        Teaching and mentoring are integral to the research program. Dae Kwan Ko emphasizes conceptual integration, experimental design, reproducible data analysis, responsible interpretation of computational models, and clear scientific communication.
       </p>
 
       <div class="card-grid">
@@ -1634,7 +1971,7 @@
           </h3>
 
           <p>
-            I use active learning, structured discussion, primary literature, and real biological datasets to help students move from descriptive observations to testable models and evidence-based conclusions.
+            Dae Kwan Ko uses active learning, structured discussion, primary literature, and real biological datasets to help students move from descriptive observations to testable models and evidence-based conclusions.
           </p>
         </div>
 
@@ -1644,21 +1981,21 @@
           </h3>
 
           <p>
-            I mentor undergraduate researchers, research assistants, and early-career scientists through scaffolded training, explicit expectations, regular feedback, reproducible research practices, and meaningful ownership of scientific questions.
+            Dae Kwan Ko mentors undergraduate researchers, research assistants, and early-career scientists through scaffolded training, explicit expectations, regular feedback, reproducible research practices, and meaningful ownership of scientific questions.
           </p>
         </div>
       </div>
 
       <div class="callout">
         <p>
-          My goal is to help trainees become confident scientific thinkers who can work across experimental biology, computation, and agriculture.
+          Our mentoring goal is to help trainees become confident scientific thinkers who can work across experimental biology, computation, and agriculture.
         </p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    © 2026 Dae Kwan Ko.
+    © 2026 Ko Research Group · Dae Kwan Ko.
   </footer>
 
   <script>
@@ -1675,10 +2012,25 @@
         buttons.map((button) => button.dataset.tab)
       );
 
-      function activateTab(tabName, updateHash) {
+      // Custom events supplement GA4 Enhanced Measurement. No extra page_view
+      // events are generated by this script.
+      function trackEvent(name, parameters) {
+        if (analyticsEnabled) {
+          gtag("event", name, parameters);
+        }
+      }
+
+      function analyticsSectionName(tabName) {
+        return tabName === "about" ? "home" : tabName;
+      }
+
+      let currentTab = null;
+
+      function activateTab(tabName, updateHash, navigationMethod) {
         const target = validTabs.has(tabName)
           ? tabName
           : "about";
+        const changedSection = currentTab !== target;
 
         buttons.forEach((button) => {
           const active = button.dataset.tab === target;
@@ -1705,15 +2057,88 @@
           );
         }
 
+        if (changedSection) {
+          currentTab = target;
+          trackEvent("section_view", {
+            section_name: analyticsSectionName(target),
+            navigation_method: navigationMethod
+          });
+        }
+
         window.scrollTo({
           top: 0,
           behavior: "smooth"
         });
       }
 
+      // Track relevant links without logging visitor identities or email addresses.
+      // Research publication IDs are stable labels, not visitor identifiers.
+      document.addEventListener("click", (event) => {
+        if (!(event.target instanceof Element)) return;
+
+        const link = event.target.closest("a[href]");
+        if (!link) return;
+
+        const href = link.getAttribute("href") || "";
+        const panel = link.closest(".tab-panel");
+        const sectionName = panel
+          ? analyticsSectionName(panel.dataset.panel)
+          : "header";
+
+        let resourceType;
+        let resourceId;
+        let linkAction = "open";
+        const publication = link.closest(".publication[data-publication-id]");
+
+        if (publication) {
+          resourceType = "publication";
+          resourceId = publication.dataset.publicationId;
+
+          if (link.closest(".publication-title")) {
+            linkAction = "article";
+          } else if (link.closest(".publication-links")) {
+            // Use short, predictable labels (article, pubmed, github, etc.).
+            linkAction = (link.textContent || "")
+              .trim()
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, "_")
+              .replace(/^_|_$/g, "")
+              .slice(0, 50) || "related_link";
+          } else if (link.closest(".publication-pdf-preview")) {
+            linkAction = "figure_pdf";
+          } else if (link.closest(".publication-media")) {
+            linkAction = "figure_image";
+          }
+        } else if (href === "data/CV_DaeKwanKo.pdf") {
+          resourceType = "cv";
+          resourceId = "academic_cv";
+        } else if (href.startsWith("mailto:")) {
+          resourceType = "contact";
+          resourceId = "email";
+        } else if (href.includes("scholar.google.com/citations")) {
+          resourceType = "scholar";
+          resourceId = "google_scholar";
+        } else if (href.startsWith("https://github.com/DaeKwan-Ko/")) {
+          resourceType = "github";
+          resourceId = "github_profile";
+        } else if (href === "data/DaeKwanKo_bio.txt") {
+          resourceType = "biography";
+          resourceId = "short_bio";
+        }
+
+        if (resourceType) {
+          trackEvent("research_link_click", {
+            section_name: sectionName,
+            resource_type: resourceType,
+            resource_id: resourceId,
+            link_action: linkAction
+          });
+        }
+      });
+
       buttons.forEach((button, index) => {
         button.addEventListener("click", () => {
-          activateTab(button.dataset.tab, true);
+          activateTab(button.dataset.tab, true, "mouse_click");
         });
 
         button.addEventListener("keydown", (event) => {
@@ -1738,7 +2163,8 @@
 
           activateTab(
             buttons[newIndex].dataset.tab,
-            true
+            true,
+            "keyboard"
           );
         });
       });
@@ -1752,14 +2178,14 @@
       }
 
       window.addEventListener("popstate", () => {
-        activateTab(tabFromLocation(), false);
+        activateTab(tabFromLocation(), false, "browser_history");
       });
 
       window.addEventListener("hashchange", () => {
-        activateTab(tabFromLocation(), false);
+        activateTab(tabFromLocation(), false, "browser_history");
       });
 
-      activateTab(tabFromLocation(), false);
+      activateTab(tabFromLocation(), false, "initial_load");
     })();
   </script>
 </body>
