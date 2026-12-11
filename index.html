@@ -832,6 +832,47 @@
         grid-template-columns: 1fr;
       }
     }
+    /* News archive: newest announcements first. */
+    .news-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .news-item {
+      display: grid;
+      grid-template-columns: 145px minmax(0, 1fr);
+      gap: 20px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .news-date {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .news-item h3 {
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-size: 1.12rem;
+      line-height: 1.35;
+    }
+
+    .news-item p {
+      margin: 0;
+    }
+
+    @media (max-width: 650px) {
+      .news-item {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+    }
+
   </style>
 
   <!-- Google Analytics: exclude local and preview copies from measurement. -->
@@ -946,6 +987,17 @@
             aria-controls="panel-projects"
             data-tab="projects">
             Support &amp; Projects
+          </button>
+
+          <button
+            class="tab-button"
+            id="tab-news"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-news"
+            data-tab="news">
+            News
           </button>
 
           <button
@@ -1804,6 +1856,54 @@
             Regulatory variation and predictive models of plant resilience
           </li>
         </ul>
+      </div>
+    </section>
+
+    <!-- NEWS -->
+    <section
+      class="tab-panel"
+      id="panel-news"
+      role="tabpanel"
+      aria-labelledby="tab-news"
+      data-panel="news"
+      hidden>
+
+      <div class="eyebrow">Research updates</div>
+      <h2>News &amp; Highlights</h2>
+      <p class="section-intro">
+        Selected research milestones, scientific presentations, and team updates from the Ko Research Group.
+      </p>
+
+      <div class="news-list">
+        <article class="news-item">
+          <time class="news-date" datetime="2026-12-01">December 1, 2026</time>
+          <div>
+            <h3>Launch of GLBRC Emerging Opportunity Project</h3>
+            <p>
+              Dae Kwan Ko begins his role as a GLBRC Co-Investigator in the Bioenergy Crop Design Team and leads a new project investigating cell-type-specific regulatory responses to abiotic stress in sorghum roots.
+            </p>
+          </div>
+        </article>
+
+        <article class="news-item">
+          <time class="news-date" datetime="2026-12-01">December 1, 2026</time>
+          <div>
+            <h3>Marie Brockhoff joins the Ko Research Group</h3>
+            <p>
+              Marie joins the research team as a Research Technician, contributing to plant stress biology and single-nucleus multiomics.
+            </p>
+          </div>
+        </article>
+
+        <article class="news-item">
+          <time class="news-date" datetime="2026-11-12">November 12, 2026</time>
+          <div>
+            <h3>Oral presentation at the WALII Virtual Symposium</h3>
+            <p>
+              Dae Kwan Ko presents his research at the WALII Virtual Symposium.
+            </p>
+          </div>
+        </article>
       </div>
     </section>
 
